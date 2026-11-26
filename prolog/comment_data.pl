@@ -73,9 +73,9 @@ enable :-
 disable :-
     retractall(enabled).
 
-:- multifile prolog:comment_hook/3.
-:- dynamic prolog:comment_hook/3.
+:- multifile prolog:comment_hook/4.
+:- dynamic prolog:comment_hook/4.
 
 % Should be placed first
-:- asserta((prolog:comment_hook(Comments, _TermPos, Term) :-
+:- asserta((prolog:comment_hook(Comments, _TermPos, Term, _VN) :-
                 process_comment_data(Comments, Term))).
